@@ -30,7 +30,7 @@ with st.sidebar:
 
 st.info("V1 is analysis-only. It does not connect to an exchange or place orders.")
 uploaded = st.file_uploader("Upload OHLC CSV (timestamp, open, high, low, close; volume optional)", type=["csv"])
-image = st.file_uploader("Upload a chart screenshot (PNG/JPG)", type=["png", "jpg", "jpeg"])
+image = st.file_uploader("Upload up to 4 chart screenshot (PNG/JPG)", type=["png", "jpg", "jpeg"])
 
 
 def load_csv(file):
@@ -103,9 +103,15 @@ if uploaded:
     except Exception as e:
         st.error(str(e))
 
-if image:
+if images:
     st.subheader("Screenshot analysis")
-    st.image(image, use_container_width=True)
+    if len(images) > 4:
+    st.error("Please upload a maximum of 4 screenshots.")
+    st.stop()
+
+for i, img in enumerate(images):
+    st.markdown(f"**Screenshot {i + 1}: {img.name}**")
+    st.image(img, use_container_width=True)
     gemini_key = get_secret("GEMINI_API_KEY")
     if gemini_key:
         if st.button("Analyse screenshot with AI"):
@@ -124,10 +130,14 @@ if image:
                 )
                 response = client.models.generate_content(
                     model=get_secret("GEMINI_MODEL", "gemini-3.5-flash"),
-                    contents=[
-                        prompt,
-                        types.Part.from_bytes(data=image.getvalue(), mime_type=image.type or "image/png"),
-                    ],
+                    contents=[prompt] + [
+    types.Part.from_bytes(
+        data=img.getvalue(),
+        mime_type=img.type or "image/png",
+    )
+    for img in images
+],
+
                 )
                 st.markdown(response.text or "The model returned no text. Please try again.")
             except Exception as e:
