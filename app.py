@@ -104,10 +104,10 @@ if uploaded:
         st.error(str(e))
 
 if images:
-    st.subheader("Screenshot analysis")
+    st.subheader("Screenshot Analysis")
     if len(images) > 4:
-    st.error("Please upload a maximum of 4 screenshots.")
-    st.stop()
+        st.error("Please upload a maximum of 4 screenshots.")
+        st.stop()
 
 for i, img in enumerate(images):
     st.markdown(f"**Screenshot {i + 1}: {img.name}**")
