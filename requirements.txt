@@ -3,4 +3,4 @@ pandas
 numpy
 plotly
 python-dotenv
-goole-generativeai
+google-genai
