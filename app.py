@@ -123,7 +123,7 @@ if image:
                     "Do not present a guaranteed prediction or an instruction to enter a trade."
                 )
                 response = client.models.generate_content(
-                    model=get_secret("GEMINI_MODEL", "gemini-2.5-flash"),
+                    model=get_secret("GEMINI_MODEL", "gemini-3.5-flash"),
                     contents=[
                         prompt,
                         types.Part.from_bytes(data=image.getvalue(), mime_type=image.type or "image/png"),
