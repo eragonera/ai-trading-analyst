@@ -391,7 +391,7 @@ if images:
 
                         model=get_secret(
                             "GEMINI_MODEL",
-                            "gemini-2.5-flash"
+                            "gemini-3.5-flash-lite"
                         ),
 
                         contents=[
